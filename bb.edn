@@ -1,0 +1,16 @@
+{:paths ["src"]
+ :tasks
+ {check
+  {:doc "Check latest upstream release"
+   :requires ([updater :as u])
+   :task (u/check!)}
+
+  dry-run
+  {:doc "Prepare and verify package sources locally"
+   :requires ([updater :as u])
+   :task (u/dry-run!)}
+
+  publish
+  {:doc "Submit package sources to OBS"
+   :requires ([updater :as u])
+   :task (u/publish!)}}}
